@@ -1,0 +1,700 @@
+/* ============================================
+   MATERI.CSS — Halaman Bank Materi
+   TaskEspresso | Coffee PR Planner
+============================================ */
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    min-height: 100vh;
+    background-image: radial-gradient(rgba(175, 143, 111, 0.3) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+/* ===== LAYOUT ===== */
+.materi-page {
+    display: flex;
+    height: calc(100vh - 64px);
+    overflow: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.materi-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: linear-gradient(160deg, var(--accent-dark) 0%, var(--accent-medium) 100%);
+    color: var(--text-light);
+    padding: 1.8rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    overflow-y: auto;
+}
+
+.ms-header h2 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.subject-filter-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+}
+
+.subject-filter-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: rgba(248, 244, 225, 0.8);
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: 'Outfit', sans-serif;
+}
+
+.subject-filter-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.subject-filter-btn.active {
+    background: var(--bg-color);
+    color: var(--accent-dark);
+}
+
+.sf-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.sf-count {
+    margin-left: auto;
+    background: rgba(0, 0, 0, 0.15);
+    font-size: 0.75rem;
+    padding: 1px 7px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+}
+
+.subject-filter-btn.active .sf-count {
+    background: rgba(84, 51, 16, 0.12);
+    color: var(--accent-dark);
+}
+
+.add-materi-btn {
+    width: 100%;
+    padding: 0.95rem;
+    background: var(--bg-color);
+    color: var(--accent-dark);
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+    font-family: 'Outfit', sans-serif;
+    flex-shrink: 0;
+}
+
+.add-materi-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    background: white;
+}
+
+/* ===== MAIN CONTENT ===== */
+.materi-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fafafa;
+}
+
+/* Topbar */
+.materi-topbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 2rem;
+    background: white;
+    border-bottom: 1.5px solid rgba(175, 143, 111, 0.15);
+    flex-shrink: 0;
+}
+
+.search-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg-color);
+    border: 2px solid rgba(175, 143, 111, 0.2);
+    border-radius: var(--radius-full);
+    padding: 0.55rem 1.1rem;
+    transition: border-color 0.2s;
+}
+
+.search-wrap:focus-within {
+    border-color: var(--accent-medium);
+}
+
+.search-wrap i {
+    color: var(--accent-light);
+    font-size: 0.9rem;
+}
+
+.search-wrap input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.93rem;
+    color: var(--text-dark);
+    width: 100%;
+    font-family: 'Outfit', sans-serif;
+}
+
+.sort-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-medium);
+}
+
+.sort-wrap select {
+    padding: 0.5rem 0.8rem;
+    border: 2px solid rgba(175, 143, 111, 0.2);
+    border-radius: var(--radius-md);
+    background: var(--bg-color);
+    color: var(--text-dark);
+    font-size: 0.85rem;
+    outline: none;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+}
+
+.sort-wrap select:focus {
+    border-color: var(--accent-medium);
+}
+
+/* Grid */
+.materi-grid {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.4rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.1rem;
+    align-content: start;
+}
+
+/* Card */
+.materi-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid rgba(175, 143, 111, 0.12);
+    border-top: 5px solid var(--card-accent, var(--accent-light));
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.materi-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+    border-color: var(--card-accent, var(--accent-light));
+}
+
+.mc-subject-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    align-self: flex-start;
+}
+
+.mc-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.3;
+}
+
+.mc-preview {
+    font-size: 0.84rem;
+    color: #777;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+
+/* Styling File Upload & Button Download */
+input[type="file"] {
+    background: white;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--accent-light);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    transition: all 0.2s;
+    margin-right: 10px;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--accent-medium);
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.2rem;
+    background: var(--accent-dark);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.download-btn:hover {
+    background: var(--accent-medium);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.mc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.3rem;
+}
+
+.mc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.mc-tag {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    background: var(--bg-color);
+    color: var(--accent-medium);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    border: 1px solid rgba(175, 143, 111, 0.25);
+}
+
+.mc-date {
+    font-size: 0.72rem;
+    color: #bbb;
+    white-space: nowrap;
+}
+
+.mc-menu-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px 8px;
+    border-radius: var(--radius-md);
+    transition: all 0.15s;
+}
+
+.mc-menu-btn:hover {
+    background: var(--bg-color);
+    color: var(--accent-medium);
+}
+
+/* Empty State */
+.empty-materi {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    color: #ccc;
+    text-align: center;
+}
+
+.empty-materi i {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.empty-materi h3 {
+    font-size: 1.2rem;
+    color: var(--accent-light);
+    margin-bottom: 0.5rem;
+}
+
+.empty-materi p {
+    font-size: 0.9rem;
+}
+
+/* ===== MODALS ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(51, 33, 11, 0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(0) scale(1);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid rgba(175, 143, 111, 0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-overlay.hidden .modal-content {
+    transform: translateY(30px) scale(0.95);
+}
+
+.materi-modal-content {
+    max-width: 540px;
+}
+
+.detail-materi-modal-content {
+    max-width: 560px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.4rem;
+}
+
+.modal-header h2 {
+    color: var(--accent-dark);
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.icon-btn-sm {
+    background: var(--bg-color);
+    border: none;
+    color: var(--accent-medium);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.icon-btn-sm:hover {
+    background: var(--accent-light);
+    color: white;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: var(--accent-medium);
+    font-size: 0.88rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid rgba(175, 143, 111, 0.25);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s;
+    background: var(--bg-color);
+    color: var(--text-dark);
+    font-family: 'Outfit', sans-serif;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-medium);
+    box-shadow: 0 0 0 3px rgba(116, 81, 45, 0.12);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.submit-btn {
+    flex: 1;
+    padding: 0.95rem;
+    background: var(--accent-dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    font-family: 'Outfit', sans-serif;
+}
+
+.submit-btn:hover {
+    background: var(--accent-medium);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.cancel-btn {
+    padding: 0.95rem 1.4rem;
+    background: var(--bg-color);
+    color: var(--accent-medium);
+    border: 2px solid rgba(175, 143, 111, 0.3);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+}
+
+.cancel-btn:hover {
+    background: white;
+    border-color: var(--accent-medium);
+}
+
+/* Detail Modal */
+.dm-subject-badge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.dm-subject-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.dm-date {
+    font-size: 0.8rem;
+    color: #bbb;
+}
+
+.dm-isi {
+    background: var(--bg-color);
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    white-space: pre-wrap;
+    min-height: 80px;
+    margin-bottom: 1rem;
+    border: 1.5px solid rgba(175, 143, 111, 0.15);
+}
+
+.dm-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.2rem;
+}
+
+.dm-tag {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    background: var(--bg-color);
+    color: var(--accent-medium);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    border: 1px solid rgba(175, 143, 111, 0.25);
+}
+
+.detail-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.done-btn {
+    flex: 1;
+    padding: 0.9rem;
+    background: var(--accent-dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+}
+
+.done-btn:hover {
+    background: var(--accent-medium);
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    padding: 0.9rem 1.2rem;
+    background: #ffebee;
+    color: #e53935;
+    border: 2px solid #ffcdd2;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+}
+
+.delete-btn:hover {
+    background: #e53935;
+    color: white;
+    border-color: #e53935;
+}
+
+/* Hidden util */
+.hidden {
+    display: none !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 860px) {
+    .materi-page {
+        flex-direction: column;
+        height: auto;
+        overflow: auto;
+    }
+
+    .materi-sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 1rem 1.2rem;
+        gap: 0.8rem;
+    }
+
+    .ms-header {
+        flex: 0 0 100%;
+    }
+
+    .subject-filter-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        flex: 1;
+    }
+
+    .add-materi-btn {
+        flex: 0 0 auto;
+        align-self: flex-end;
+    }
+
+    .materi-main {
+        overflow: visible;
+    }
+
+    .materi-grid {
+        padding: 1rem;
+    }
+}

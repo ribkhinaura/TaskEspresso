@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplikasi Web Planner PR (Pekerjaan Rumah) interaktif dengan tema Coffee.">
+    <title>TaskEspresso</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- ===== TOP NAVBAR ===== -->
+    <nav class="top-navbar">
+        <a href="profile.html" class="navbar-brand">
+            <i class="fa-solid fa-mug-hot"></i>
+            TaskEspresso
+        </a>
+        <ul class="navbar-links">
+            <li><a href="profile.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+            <li><a href="index.html" class="active"><i class="fa-solid fa-calendar-days"></i> Kalender PR</a></li>
+            <li><a href="materi.html"><i class="fa-solid fa-book-open"></i> Materi</a></li>
+        </ul>
+    </nav>
+
+    <div class="app-container" style="margin-top: 64px; height: calc(92vh - 64px);">
+        <!-- Sidebar Kiri -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-mug-hot"></i>
+                <h3>TaskEspresso</h3>
+            </div>
+
+            <div class="add-pr-section">
+                <button id="add-pr-btn" class="primary-btn">
+                    <i class="fa-solid fa-plus"></i> Tambah PR Baru
+                </button>
+            </div>
+
+            <div class="upcoming-prs">
+                <h2><i class="fa-solid fa-list-check"></i> PR Mendatang</h2>
+                <ul id="upcoming-list" class="pr-list">
+                    <!-- List PR akan dimasukkan oleh JavaScript -->
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Konten Utama (Kalender) -->
+        <main class="main-content">
+            <header class="calendar-header">
+                <div class="month-selector">
+                    <button id="prev-month" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <h2 id="current-month-year">Bulan Tahun</h2>
+                    <button id="next-month" class="icon-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="view-selector">
+                    <button class="view-btn active" id="view-month">Bulan</button>
+                    <button class="view-btn" id="view-week" title="Fitur Segera Hadir">Minggu</button>
+                </div>
+            </header>
+
+            <div class="calendar-grid">
+                <div class="weekdays">
+                    <div>Min</div>
+                    <div>Sen</div>
+                    <div>Sel</div>
+                    <div>Rab</div>
+                    <div>Kam</div>
+                    <div>Jum</div>
+                    <div>Sab</div>
+                </div>
+                <div id="calendar-days" class="days">
+                    <!-- Hari-hari kalender akan di-generate oleh JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Form Tambah PR -->
+    <div id="pr-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tambah PR Baru</h2>
+                <button id="close-modal" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="pr-form">
+                <div class="form-group">
+                    <label for="pr-title">Judul Tugas</label>
+                    <input type="text" id="pr-title" required placeholder="Contoh: Latihan Bab 3">
+                </div>
+                <div class="form-group">
+                    <label for="pr-subject">Mata Pelajaran</label>
+                    <select id="pr-subject" required>
+                        <option value="" disabled selected>Pilih Mata Pelajaran...</option>
+                        <option value="Matematika">Matematika</option>
+                        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                        <option value="Bahasa Inggris">Bahasa Inggris</option>
+                        <option value="IPAS">IPAS</option>
+                        <option value="Dasar RPL">Dasar RPL</option>
+                        <option value="Informatika">Informatika</option>
+                        <option value="Koding & Kecerdasan Artifisial">Koding & Kecerdasan Artifisial</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pr-date">Tanggal Pengumpulan</label>
+                    <input type="date" id="pr-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="pr-desc">Catatan Tambahan (Opsional)</label>
+                    <textarea id="pr-desc" rows="3" placeholder="Contoh: Kerjakan soal genap saja..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Simpan PR <i class="fa-solid fa-check"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detail PR -->
+    <div id="detail-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detail-title">Detail PR</h2>
+                <button id="close-detail-modal" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="detail-body">
+                <p><strong>Mata Pelajaran:</strong> <span id="detail-subject"></span></p>
+                <p><strong>Status:</strong> <span id="detail-status" class="detail-status-badge"></span></p>
+                <p><strong>Tenggat Waktu:</strong> <span id="detail-date"></span></p>
+                <p><strong>Catatan:</strong> <span id="detail-desc"></span></p>
+            </div>
+            <div class="detail-actions">
+                <button id="toggle-done-btn" class="done-btn"><i class="fa-solid fa-check"></i> <span>Tandai
+                        Selesai</span></button>
+                <button id="delete-pr-btn" class="delete-btn"><i class="fa-solid fa-trash"></i> Hapus PR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

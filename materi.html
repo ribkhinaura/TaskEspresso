@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simpan dan kelola materi pelajaran — TaskEspresso Coffee Planner.">
+    <title>Bank Materi — TaskEspresso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="materi.css">
+</head>
+
+<body>
+    <script src="js/config.js"></script>
+    <script src="js/materi.js"></script>
+
+    <!-- ===== TOP NAVBAR ===== -->
+    <nav class="top-navbar">
+        <a href="profile.html" class="navbar-brand">
+            <i class="fa-solid fa-mug-hot"></i>
+            TaskEspresso
+        </a>
+        <ul class="navbar-links">
+            <li><a href="profile.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-calendar-days"></i> Kalender PR</a></li>
+            <li><a href="materi.html" class="active"><i class="fa-solid fa-book-open"></i> Materi</a></li>
+        </ul>
+    </nav>
+    <div class="navbar-spacer"></div>
+
+    <!-- ===== PAGE LAYOUT ===== -->
+    <div class="materi-page">
+
+        <!-- LEFT SIDEBAR: Subjects Filter -->
+        <aside class="materi-sidebar">
+            <div class="ms-header">
+                <h2><i class="fa-solid fa-layer-group"></i> Mata Pelajaran</h2>
+            </div>
+            <ul id="subject-filter-list" class="subject-filter-list">
+                <li>
+                    <button class="subject-filter-btn active" data-subject="all">
+                        <span class="sf-dot" style="background: var(--accent-medium)"></span>
+                        Semua Materi
+                        <span class="sf-count" id="sf-count-all">0</span>
+                    </button>
+                </li>
+                <!-- Dynamically inserted by JS -->
+            </ul>
+            <button id="add-materi-btn" class="add-materi-btn">
+                <i class="fa-solid fa-plus"></i> Tambah Materi
+            </button>
+        </aside>
+
+        <!-- MAIN CONTENT: Materials Grid -->
+        <main class="materi-main">
+            <div class="materi-topbar">
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-materi" placeholder="Cari judul atau isi materi...">
+                </div>
+                <div class="sort-wrap">
+                    <label for="sort-materi">Urutkan:</label>
+                    <select id="sort-materi">
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="az">A–Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="materi-grid" class="materi-grid">
+                <!-- Cards inserted by JS -->
+            </div>
+
+            <div id="empty-materi" class="empty-materi hidden">
+                <i class="fa-solid fa-book-open"></i>
+                <h3>Belum ada materi</h3>
+                <p>Klik "Tambah Materi" untuk mulai menyimpan catatan pelajaranmu.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== MODAL: Tambah / Edit Materi ===== -->
+    <div id="materi-modal" class="modal-overlay hidden">
+        <div class="modal-content materi-modal-content">
+            <div class="modal-header">
+                <h2 id="modal-materi-title">Tambah Materi Baru</h2>
+                <button id="close-materi-modal" class="icon-btn-sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="materi-form">
+                <input type="hidden" id="materi-edit-id">
+                <div class="form-group">
+                    <label for="materi-judul">Judul Materi</label>
+                    <input type="text" id="materi-judul" required placeholder="Contoh: Rumus Pythagoras">
+                </div>
+                <div class="form-group">
+                    <label for="materi-subject">Mata Pelajaran</label>
+                    <select id="materi-subject" required>
+                        <option value="" disabled selected>Pilih Mata Pelajaran...</option>
+                        <option value="Matematika">Matematika</option>
+                        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                        <option value="Bahasa Inggris">Bahasa Inggris</option>
+                        <option value="IPAS">IPAS</option>
+                        <option value="Dasar RPL">Dasar RPL</option>
+                        <option value="Informatika">Informatika</option>
+                        <option value="Koding & Kecerdasan Artifisial">Koding &amp; Kecerdasan Artifisial</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="materi-isi">Isi / Catatan Materi</label>
+                    <textarea id="materi-isi" rows="7" required
+                        placeholder="Tuliskan isi materi, rumus, atau catatan pentingmu di sini..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="materi-tags">Tags (pisahkan dengan koma, opsional)</label>
+                    <input type="text" id="materi-tags" placeholder="Contoh: rumus, bab3, ujian">
+                </div>
+                <div class="form-group">
+                    <label for="materi-file">Upload File (JPG / PDF)</label>
+                    <input type="file" id="materi-file" accept=".jpg,.jpeg,.pdf">
+                    <small id="file-status"
+                        style="color: var(--accent-medium); font-size: 0.8rem; display: none;">Mengunggah file, mohon
+                        tunggu...</small>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="submit-btn" id="materi-submit-btn">
+                        Simpan Materi <i class="fa-solid fa-floppy-disk"></i>
+                    </button>
+                    <button type="button" id="materi-cancel-btn" class="cancel-btn">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL: Detail Materi ===== -->
+    <div id="detail-materi-modal" class="modal-overlay hidden">
+        <div class="modal-content detail-materi-modal-content">
+            <div class="modal-header">
+                <h2 id="dm-title">Judul Materi</h2>
+                <button id="close-detail-materi-modal" class="icon-btn-sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="dm-subject-badge-wrap">
+                <span id="dm-subject-badge" class="dm-subject-badge"></span>
+                <span id="dm-date" class="dm-date"></span>
+            </div>
+            <div id="dm-isi" class="dm-isi"></div>
+            <div id="dm-tags" class="dm-tags"></div>
+            <div id="dm-file-container" style="margin-top: 1rem; display: none;">
+                <a href="#" id="dm-file-link" target="_blank" class="download-btn">
+                    Lihat / Unduh File Materi
+                </a>
+            </div>
+            <div class="detail-actions">
+                <button id="dm-edit-btn" class="done-btn">
+                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button id="dm-delete-btn" class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="materi.js"></script>
+</body>
+
+</html>

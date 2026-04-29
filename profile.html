@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profil pengguna dan progress belajar - TaskEspresso Coffee Planner.">
+    <title>Profil Saya — TaskEspresso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+    <script src="js/config.js"></script>
+    <script src="js/profile.js"></script>
+
+    <!-- ===== TOP NAVBAR ===== -->
+    <nav class="top-navbar">
+        <a href="profile.html" class="navbar-brand">
+            <i class="fa-solid fa-mug-hot"></i>
+            TaskEspresso
+        </a>
+        <ul class="navbar-links">
+            <li><a href="profile.html" class="active"><i class="fa-solid fa-house"></i> Beranda</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-calendar-days"></i> Kalender PR</a></li>
+            <li><a href="materi.html"><i class="fa-solid fa-book-open"></i> Materi</a></li>
+        </ul>
+    </nav>
+    <div class="navbar-spacer"></div>
+
+    <div class="profile-page">
+
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero-section">
+            <div class="hero-bg-circles">
+                <div class="circle c1"></div>
+                <div class="circle c2"></div>
+                <div class="circle c3"></div>
+            </div>
+            <div class="hero-content">
+                <div class="avatar-wrapper">
+                    <div class="avatar" id="avatar-display">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <label class="avatar-edit-btn" title="Ganti avatar">
+                        <i class="fa-solid fa-camera"></i>
+                        <input type="file" id="avatar-upload" accept="image/*" style="display:none">
+                    </label>
+                </div>
+                <div class="hero-text">
+                    <h1 id="display-name" class="user-name">Nama Kamu</h1>
+                    <p id="display-class" class="user-class"><i class="fa-solid fa-school"></i> Kelas —</p>
+                    <p id="display-motto" class="user-motto">"Tambahkan motto belajarmu di sini..."</p>
+                    <button id="edit-profile-btn" class="edit-profile-btn">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit Profil
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="qstat-card">
+                    <span class="qstat-icon" style="background:#fff3e0; color:#e65100;"><i
+                            class="fa-solid fa-clipboard-list"></i></span>
+                    <div>
+                        <span class="qstat-num" id="stat-total">0</span>
+                        <span class="qstat-label">Total PR</span>
+                    </div>
+                </div>
+                <div class="qstat-card">
+                    <span class="qstat-icon" style="background:#e8f5e9; color:#2e7d32;"><i
+                            class="fa-solid fa-circle-check"></i></span>
+                    <div>
+                        <span class="qstat-num" id="stat-done">0</span>
+                        <span class="qstat-label">Selesai</span>
+                    </div>
+                </div>
+                <div class="qstat-card">
+                    <span class="qstat-icon" style="background:#fce4ec; color:#c62828;"><i
+                            class="fa-solid fa-clock"></i></span>
+                    <div>
+                        <span class="qstat-num" id="stat-pending">0</span>
+                        <span class="qstat-label">Belum Selesai</span>
+                    </div>
+                </div>
+                <div class="qstat-card">
+                    <span class="qstat-icon" style="background:#e8eaf6; color:#283593;"><i
+                            class="fa-solid fa-fire-flame-curved"></i></span>
+                    <div>
+                        <span class="qstat-num" id="stat-streak">0</span>
+                        <span class="qstat-label">Streak Hari</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MAIN GRID ===== -->
+        <div class="main-grid">
+
+            <!-- Overall Progress -->
+            <section class="card progress-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-chart-line"></i> Progress Keseluruhan</h2>
+                </div>
+                <div class="overall-progress-ring-wrap">
+                    <svg class="progress-ring" viewBox="0 0 120 120">
+                        <circle class="ring-bg" cx="60" cy="60" r="50" />
+                        <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16"
+                            stroke-dashoffset="314.16" />
+                    </svg>
+                    <div class="ring-label">
+                        <span class="ring-pct" id="ring-pct">0%</span>
+                        <span class="ring-sub">Selesai</span>
+                    </div>
+                </div>
+                <p class="progress-caption" id="progress-caption">Yuk mulai kerjakan PR-mu! ☕</p>
+            </section>
+
+            <!-- Per Subject Progress -->
+            <section class="card subject-progress-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-book"></i> Progress per Mata Pelajaran</h2>
+                </div>
+                <div id="subject-progress-list" class="subject-progress-list">
+                    <p class="empty-msg">Belum ada data PR. Tambahkan PR baru di Kalender!</p>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="card activity-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-bolt"></i> Aktivitas Terbaru</h2>
+                </div>
+                <ul id="activity-list" class="activity-list">
+                    <li class="empty-msg">Belum ada aktivitas.</li>
+                </ul>
+            </section>
+
+            <!-- Upcoming PRs widget -->
+            <section class="card upcoming-widget-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-hourglass-half"></i> PR Mendatang</h2>
+                    <a href="index.html" class="see-all-link">Lihat Kalender <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <ul id="upcoming-widget-list" class="upcoming-widget-list">
+                    <li class="empty-msg">Tidak ada PR mendatang. Mantap! ☕</li>
+                </ul>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ===== EDIT PROFILE MODAL ===== -->
+    <div id="edit-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profil</h2>
+                <button id="close-edit-modal" class="icon-btn-sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="input-name">Nama Lengkap</label>
+                    <input type="text" id="input-name" placeholder="Nama kamu..." required>
+                </div>
+                <div class="form-group">
+                    <label for="input-class">Kelas</label>
+                    <input type="text" id="input-class" placeholder="Contoh: XI RPL 2">
+                </div>
+                <div class="form-group">
+                    <label for="input-motto">Motto Belajar</label>
+                    <input type="text" id="input-motto" placeholder="Contoh: Konsisten adalah kunci!">
+                </div>
+                <button type="submit" class="submit-btn">Simpan <i class="fa-solid fa-check"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+
+</html>

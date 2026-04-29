@@ -1,0 +1,89 @@
+/* ============================================
+   SHARED.CSS — Navigasi antar halaman
+   TaskEspresso | Coffee PR Planner
+============================================ */
+
+:root {
+    --bg-color: #F8F4E1;
+    --accent-light: #AF8F6F;
+    --accent-medium: #74512D;
+    --accent-dark: #543310;
+    --text-dark: #33210b;
+    --text-light: #F8F4E1;
+    --shadow-sm: 0 2px 8px rgba(84, 51, 16, 0.1);
+    --shadow-md: 0 4px 16px rgba(84, 51, 16, 0.15);
+    --shadow-lg: 0 8px 32px rgba(84, 51, 16, 0.22);
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 999px;
+
+    /* Subject Colors */
+    --col-matematika: #e57373;
+    --col-bahasaindonesia: #ba68c8;
+    --col-bahasainggris: #64b5f6;
+    --col-ipas: #4db6ac;
+    --col-dasarrpl: #ffb74d;
+    --col-informatika: #81c784;
+    --col-kodingkecerdasanartifisial: #f06292;
+    --col-lainnya: #AF8F6F;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+/* ===================== TOP NAVBAR ===================== */
+.top-navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    background: linear-gradient(90deg, var(--accent-dark) 0%, var(--accent-medium) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    z-index: 900;
+    box-shadow: var(--shadow-md);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.navbar-brand i { font-size: 1.6rem; color: var(--bg-color); }
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    list-style: none;
+}
+
+.navbar-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: rgba(248, 244, 225, 0.75);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-full);
+    transition: all 0.25s ease;
+}
+.navbar-links a:hover {
+    background: rgba(255,255,255,0.12);
+    color: white;
+}
+.navbar-links a.active {
+    background: var(--bg-color);
+    color: var(--accent-dark);
+}
+.navbar-links a i { font-size: 0.95rem; }
+
+/* Spacer below fixed navbar */
+.navbar-spacer { height: 64px; flex-shrink: 0; }
